@@ -78,13 +78,31 @@ const DettagliCitta = () => {
                                 <p>Umidità: {meteo.main.humidity}%</p>
                                 <p>Condizioni: {meteo.weather[0].description}</p>
                                 {/* conversione vento in km orari da m/s...bisogna moltiplicare *3.6 */}
-                                <p>Vento: {Math.round(meteo.wind.speed * 3.6)}km/h</p>
+                                <p>Vento: {Math.round(meteo.wind.speed * 3.6)} km/h</p>
+                                <p>Pressione atmosferica: {meteo.main.pressure}hPa</p>
+                                <p>Visibilità: {meteo.visibility / 1000} km</p>
+                                <p>
+                                    Alba: {new Date((meteo.sys.sunrise + meteo.timezone) * 1000)
+                                        .toLocaleTimeString("it-IT", {
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                            timeZone: "UTC"
+                                        })}
+                                </p>
+                                <p>
+                                    Tramonto: {new Date((meteo.sys.sunset + meteo.timezone) * 1000)
+                                        .toLocaleTimeString("it-IT", {
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                            timeZone: "UTC"
+                                        })}
+                                </p>
                             </Col>
                             <Col xs={4} className="text-center">
                                 <Card.Img
                                     src={`https://openweathermap.org/img/wn/${meteo.weather[0].icon}@4x.png`}
                                     alt={meteo.weather[0].description}
-                                    style={{maxWidth:"200px"}}
+                                    style={{ maxWidth: "200px" }}
                                 />
                             </Col>
                         </Row>
