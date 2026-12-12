@@ -7,3 +7,13 @@
     position: relative;
     z-index: 1000;
 }
+body {
+    background-color: #e8f2ff;
+    color: #10243e;
+}
+
+header,
+footer {
+    background-color: #10243e;
+    color: white;
+}

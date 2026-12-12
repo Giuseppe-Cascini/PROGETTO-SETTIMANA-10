@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 const Header = () => {
     return (
-        <header className="bg-dark text-white py-3 sticky-top">
+        <header className=" text-white py-3 sticky-top">
             <Container>
                 <Row className="align-items-center g-3">
                     <Col xs={12} md={6}>
