@@ -1,0 +1,9 @@
+.card {
+    cursor: pointer;
+    transition: trasfform 0.3s ease;
+}
+.card:hover {
+    transform: scale(1.03);
+    position: relative;
+    z-index: 1000;
+}
